@@ -33,3 +33,6 @@ resource "aws_s3_bucket_versioning" "tfstate" {
     status = "Enabled"
   }
 }
+resource "aws_s3_bucket" "bronze" {
+  bucket = "propertylens-bronze-abiodun"
+}
