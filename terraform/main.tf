@@ -44,3 +44,42 @@ resource "aws_s3_bucket_public_access_block" "bronze" {
   ignore_public_acls      = true
   restrict_public_buckets = true
 }
+variable "snowflake_iam_user_arn" { type = string }
+variable "snowflake_external_id"  { type = string }
+
+data "aws_iam_policy_document" "snowflake_trust" {
+  statement {
+    actions = ["sts:AssumeRole"]
+    principals {
+      type        = "AWS"
+      identifiers = [var.snowflake_iam_user_arn]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "sts:ExternalId"
+      values   = [var.snowflake_external_id]
+    }
+  }
+}
+
+resource "aws_iam_role" "snowflake_s3" {
+  name               = "propertylens-snowflake-s3"
+  assume_role_policy = data.aws_iam_policy_document.snowflake_trust.json
+}
+
+data "aws_iam_policy_document" "snowflake_s3_read" {
+  statement {
+    actions   = ["s3:GetObject", "s3:GetObjectVersion"]
+    resources = ["${aws_s3_bucket.bronze.arn}/price_paid/*"]
+  }
+  statement {
+    actions   = ["s3:ListBucket", "s3:GetBucketLocation"]
+    resources = [aws_s3_bucket.bronze.arn]
+  }
+}
+
+resource "aws_iam_role_policy" "snowflake_s3_read" {
+  name   = "snowflake-read-bronze"
+  role   = aws_iam_role.snowflake_s3.id
+  policy = data.aws_iam_policy_document.snowflake_s3_read.json
+}
