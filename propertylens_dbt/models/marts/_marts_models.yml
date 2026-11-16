@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: mart_monthly_prices
+    description: "Monthly house price stats by county, district and property type (standard sales only)"
+    columns:
+      - name: sale_month
+        data_tests: [not_null]
+      - name: sales_count
+        data_tests: [not_null]
