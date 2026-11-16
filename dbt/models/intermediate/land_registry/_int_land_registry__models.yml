@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: silver_price_paid
+  - name: int_land_registry__price_paid
     columns:
       - name: transaction_id
         data_tests: [unique, not_null]

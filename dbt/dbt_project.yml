@@ -30,14 +30,13 @@ clean-targets:         # directories to be removed by `dbt clean`
 # directory as views. These settings can be overridden in the individual model
 # files using the `{{ config(...) }}` macro.
 models:
-  models:
   propertylens_dbt:
     staging:
       +materialized: view
       +schema: staging
-    silver:
+    intermediate:
       +materialized: incremental
-      +schema: silver
+      +schema: intermediate
     marts:
       +materialized: table
-      +schema: gold
+      +schema: marts

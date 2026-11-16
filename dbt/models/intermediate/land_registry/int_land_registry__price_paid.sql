@@ -4,7 +4,7 @@
 ) }}
 
 with staged as (
-    select * from {{ ref('stg_price_paid') }}
+    select * from {{ ref('stg_land_registry__price_paid') }}
     {% if is_incremental() %}
     where _loaded_at > (select max(_loaded_at) from {{ this }})
     {% endif %}

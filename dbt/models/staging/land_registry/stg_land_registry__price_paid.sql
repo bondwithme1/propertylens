@@ -1,5 +1,5 @@
 with source as (
-    select * from {{ source('raw', 'price_paid') }}
+    select * from {{ source('land_registry', 'price_paid') }}
 )
 
 select

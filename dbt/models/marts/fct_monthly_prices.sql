@@ -8,7 +8,7 @@ select
     median(price_gbp)                      as median_price_gbp,
     min(price_gbp)                         as min_price_gbp,
     max(price_gbp)                         as max_price_gbp
-from {{ ref('silver_price_paid') }}
+from {{ ref('int_land_registry__price_paid') }}
 where not is_deleted
   and ppd_category_type = 'A'
 group by all

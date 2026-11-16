@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_price_paid
+  - name: stg_land_registry__price_paid
     columns:
       - name: transaction_id
         data_tests: [not_null]
