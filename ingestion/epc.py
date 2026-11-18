@@ -19,7 +19,7 @@ PRICE_PAID_PREFIX = "source=land_registry/entity=price_paid/"
 TARGET_DISTRICTS = ["BARNET", "COVENTRY"]
 API_URL = "https://api.get-energy-performance-data.communities.gov.uk/api/domestic/search"
 PAUSE_SECONDS = 0.2  # be polite to a free government API
-LIMIT = 20           # test with 20 postcodes first; set to None to fetch all
+LIMIT = None          # test with 20 postcodes first; set to None to fetch all
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
