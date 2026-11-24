@@ -1,0 +1,15 @@
+services:
+  agency_db:
+    image: postgres:16
+    container_name: propertylens-agency-db
+    environment:
+      POSTGRES_USER: ${AGENCY_PG_USER}
+      POSTGRES_PASSWORD: ${AGENCY_PG_PASSWORD}
+      POSTGRES_DB: ${AGENCY_PG_DB}
+    ports:
+      - "${AGENCY_PG_PORT}:5432"
+    volumes:
+      - agency_data:/var/lib/postgresql/data
+
+volumes:
+  agency_data:
