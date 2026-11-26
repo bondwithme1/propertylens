@@ -4,6 +4,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+    snowflake = {
+      source  = "snowflakedb/snowflake"
+      version = "~> 2.20"
+    }
   }
 
   backend "s3" {
@@ -15,9 +19,26 @@ terraform {
   }
 }
 
+# ---------------------------------------------------------------
+# Providers
+# ---------------------------------------------------------------
+
 provider "aws" {
   region = "eu-west-2"
 }
+
+provider "snowflake" {
+  organization_name = "YQBDZHN"
+  account_name      = "HM86666"
+  user              = "TERRAFORM_SVC"
+  role              = "ACCOUNTADMIN"
+  authenticator     = "SNOWFLAKE_JWT"
+  private_key       = file(pathexpand("~/.snowflake/terraform_key.p8"))
+}
+
+# ---------------------------------------------------------------
+# State bucket: Terraform's memory box
+# ---------------------------------------------------------------
 
 resource "aws_s3_bucket" "tfstate" {
   bucket = "propertylens-tfstate-abiodun"
@@ -26,6 +47,7 @@ resource "aws_s3_bucket" "tfstate" {
     prevent_destroy = true
   }
 }
+
 resource "aws_s3_bucket_versioning" "tfstate" {
   bucket = aws_s3_bucket.tfstate.id
 
@@ -33,9 +55,15 @@ resource "aws_s3_bucket_versioning" "tfstate" {
     status = "Enabled"
   }
 }
+
+# ---------------------------------------------------------------
+# Bronze bucket: raw data from all 3 sources lands here
+# ---------------------------------------------------------------
+
 resource "aws_s3_bucket" "bronze" {
   bucket = "propertylens-bronze-abiodun"
 }
+
 resource "aws_s3_bucket_public_access_block" "bronze" {
   bucket = aws_s3_bucket.bronze.id
 
@@ -43,6 +71,15 @@ resource "aws_s3_bucket_public_access_block" "bronze" {
   block_public_policy     = true
   ignore_public_acls      = true
   restrict_public_buckets = true
+}
+
+# ---------------------------------------------------------------
+# Snowflake connection test: only reads, creates nothing
+# ---------------------------------------------------------------
+
+data "snowflake_databases" "all" {
+  with_describe   = false
+  with_parameters = false
 }
 variable "snowflake_iam_user_arn" { type = string }
 variable "snowflake_external_id"  { type = string }
