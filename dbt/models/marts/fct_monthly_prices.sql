@@ -1,14 +1,23 @@
+-- Mart: monthly house prices
+-- One row per month x district x property type.
+
+{{ config(materialized='table') }}
+
+with sales as (
+
+    select * from {{ ref('int_land_registry__price_paid') }}
+    where is_standard_sale   -- normal market sales only (category A)
+
+)
+
 select
-    date_trunc('month', date_of_transfer)  as sale_month,
-    county,
+    transfer_month,
     district,
     property_type,
-    count(*)                               as sales_count,
-    round(avg(price_gbp))                  as avg_price_gbp,
-    median(price_gbp)                      as median_price_gbp,
-    min(price_gbp)                         as min_price_gbp,
-    max(price_gbp)                         as max_price_gbp
-from {{ ref('int_land_registry__price_paid') }}
-where not is_deleted
-  and ppd_category_type = 'A'
-group by all
+    count(*)                    as sales_count,
+    median(price_gbp)           as median_price_gbp,
+    round(avg(price_gbp))       as avg_price_gbp,
+    min(price_gbp)              as min_price_gbp,
+    max(price_gbp)              as max_price_gbp
+from sales
+group by transfer_month, district, property_type

@@ -1,43 +1,40 @@
-{{ config(
-    unique_key='transaction_id',
-    incremental_strategy='merge'
-) }}
+-- Intermediate: Land Registry sales ready for analysis and matching
+-- Removes deleted records, adds month, postcode district and a combined address.
 
-with staged as (
+{{ config(materialized='table') }}
+
+with sales as (
+
     select * from {{ ref('stg_land_registry__price_paid') }}
-    {% if is_incremental() %}
-    where _loaded_at > (select max(_loaded_at) from {{ this }})
-    {% endif %}
-),
 
-latest as (
-    select *
-    from staged
-    qualify row_number() over (
-        partition by transaction_id
-        order by _loaded_at desc
-    ) = 1
 )
 
 select
     transaction_id,
     price_gbp,
-    date_of_transfer,
+    transfer_date,
+    date_trunc('month', transfer_date)                               as transfer_month,
+
     postcode,
-    property_type,
-    is_new_build,
-    tenure,
-    paon,
+    split_part(postcode, ' ', 1)                                     as postcode_district,  -- e.g. NW7
     saon,
+    paon,
     street,
     locality,
     town_city,
     district,
     county,
-    ppd_category_type,
-    record_status,
-    record_status = 'D'  as is_deleted,
-    _source_file,
-    _loaded_at,
-    current_timestamp()  as _updated_at
-from latest
+    -- one address line, skipping empty parts (used for matching with EPC later)
+    array_to_string(array_construct_compact(saon, paon, street), ' ') as address_line,
+
+    property_type,
+    is_new_build,
+    tenure,
+    ppd_category = 'A'                                               as is_standard_sale,
+
+    batch_id,
+    ingested_at,
+    source_file
+
+from sales
+where coalesce(record_status, 'A') <> 'D'   -- drop sales Land Registry has deleted

@@ -2,20 +2,31 @@ version: 2
 
 models:
   - name: stg_land_registry__price_paid
+    description: HM Land Registry sales, one row per transaction, cleaned and typed
     columns:
       - name: transaction_id
-        data_tests: [not_null]
+        description: Unique Land Registry ID for the sale
+        tests:
+          - unique
+          - not_null
       - name: price_gbp
-        data_tests: [not_null]
-      - name: date_of_transfer
-        data_tests: [not_null]
+        description: Sale price in pounds
+        tests:
+          - not_null
+      - name: transfer_date
+        description: Date the sale completed
+        tests:
+          - not_null
       - name: property_type
-        data_tests:
+        tests:
           - accepted_values:
-              arguments:
-                values: ['Detached', 'Semi-detached', 'Terraced', 'Flat/Maisonette', 'Other']
+              values: ['detached', 'semi_detached', 'terraced', 'flat', 'other']
+      - name: tenure
+        tests:
+          - accepted_values:
+              values: ['freehold', 'leasehold']
       - name: record_status
-        data_tests:
+        description: A = added, C = changed, D = deleted (monthly change flags)
+        tests:
           - accepted_values:
-              arguments:
-                values: ['A', 'C', 'D']
+              values: ['A', 'C', 'D']

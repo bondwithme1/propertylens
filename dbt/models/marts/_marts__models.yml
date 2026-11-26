@@ -2,9 +2,14 @@ version: 2
 
 models:
   - name: fct_monthly_prices
-    description: "Monthly house price stats by county, district and property type (standard sales only)"
+    description: Monthly sale price statistics by district and property type (standard sales only)
     columns:
-      - name: sale_month
-        data_tests: [not_null]
+      - name: transfer_month
+        tests:
+          - not_null
+      - name: district
+        tests:
+          - not_null
       - name: sales_count
-        data_tests: [not_null]
+        tests:
+          - not_null

@@ -2,8 +2,15 @@ version: 2
 
 models:
   - name: int_land_registry__price_paid
+    description: Land Registry sales with deleted records removed, ready for analysis and address matching
     columns:
       - name: transaction_id
-        data_tests: [unique, not_null]
-      - name: is_deleted
-        data_tests: [not_null]
+        tests:
+          - unique
+          - not_null
+      - name: price_gbp
+        tests:
+          - not_null
+      - name: transfer_month
+        tests:
+          - not_null

@@ -6,3 +6,5 @@ sources:
     schema: RAW
     tables:
       - name: price_paid
+        identifier: LAND_REGISTRY__PRICE_PAID
+        description: Monthly HM Land Registry sales, loaded from bronze with COPY INTO
