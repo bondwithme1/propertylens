@@ -38,7 +38,7 @@ cleaned as (
             when 'F' then 'freehold'
             when 'L' then 'leasehold'
         end                                                              as tenure,
-        raw:ppd_category::string                                         as ppd_category,
+        raw:ppd_category_type::string                                         as ppd_category,
         raw:record_status::string                                        as record_status,
 
         -- lineage
