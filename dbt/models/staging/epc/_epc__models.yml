@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_epc__certificates
+    description: EPC domestic certificates, one row per certificate, cleaned and typed
+    columns:
+      - name: certificate_number
+        description: Unique EPC certificate ID
+        tests:
+          - unique
+          - not_null
+      - name: postcode
+        tests:
+          - not_null
+      - name: energy_band
+        description: Energy efficiency rating, A (best) to G (worst)
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['A', 'B', 'C', 'D', 'E', 'F', 'G']

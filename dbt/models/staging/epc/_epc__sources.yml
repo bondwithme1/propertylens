@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: epc
+    database: PROPERTYLENS
+    schema: RAW
+    tables:
+      - name: certificates
+        identifier: EPC__CERTIFICATES
+        description: Domestic EPC certificates for Barnet and Coventry postcodes, loaded from bronze
