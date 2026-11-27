@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_agency_pg__properties
+    description: Agency properties (real EPC addresses, synthetic details), latest version
+    columns:
+      - name: property_id
+        tests: [unique, not_null]
+      - name: postcode
+        tests: [not_null]
+
+  - name: stg_agency_pg__guests
+    description: Agency guests (synthetic), latest version
+    columns:
+      - name: guest_id
+        tests: [unique, not_null]
+
+  - name: stg_agency_pg__bookings
+    description: Agency bookings (synthetic), latest version of each booking
+    columns:
+      - name: booking_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['confirmed', 'completed', 'cancelled']
+      - name: property_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_agency_pg__properties')
+                field: property_id

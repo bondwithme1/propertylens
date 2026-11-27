@@ -10,3 +10,12 @@
 __pycache__/
 .venv/*.tfvars
 *.tfvars
+
+# dbt build output and logs
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+
+# Terraform variable values (may hold account-specific IDs)
+*.tfvars

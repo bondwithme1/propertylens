@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: agency_pg
+    database: PROPERTYLENS
+    schema: RAW
+    description: Simulated lettings agency Postgres database, loaded incrementally
+    tables:
+      - name: properties
+        identifier: AGENCY_PG__PROPERTIES
+      - name: guests
+        identifier: AGENCY_PG__GUESTS
+      - name: bookings
+        identifier: AGENCY_PG__BOOKINGS

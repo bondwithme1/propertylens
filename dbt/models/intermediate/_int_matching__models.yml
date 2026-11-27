@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_sales_epc_matched
+    description: Barnet and Coventry sales matched to the EPC certificate valid at the time of sale
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: match_method
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['paon_and_saon', 'paon_only', 'unmatched']
